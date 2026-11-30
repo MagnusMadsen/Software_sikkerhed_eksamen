@@ -33,7 +33,7 @@ namespace WebGoatCore.Controllers
         }
 
         [HttpPost("{productId}")]
-        public IActionResult AddOrder(int productId, int quantity)
+        public IActionResult AddOrder(int productId, byte quantity)
         {
             try
             {
@@ -50,7 +50,7 @@ namespace WebGoatCore.Controllers
                     {
                         Discount = 0.0F,
                         ProductId = productId,
-                        Quantity = (short)validatedQuantity.Value,
+                        Quantity = validatedQuantity.Value,
                         Product = product,
                         UnitPrice = product.UnitPrice
                     };
@@ -62,7 +62,7 @@ namespace WebGoatCore.Controllers
                     var originalOrder = cart.OrderDetails[productId];
 
                     originalOrder.Quantity =
-                        (short)(originalOrder.Quantity + validatedQuantity.Value);
+                        (byte)(originalOrder.Quantity + validatedQuantity.Value);
                 }
 
                 HttpContext.Session.Set("Cart", cart);
@@ -71,7 +71,7 @@ namespace WebGoatCore.Controllers
             }
             catch (ArgumentOutOfRangeException)
             {
-                return BadRequest("Quantity skal være mellem 0 og 100.");
+                return BadRequest("Quantity skal være mellem 1 og 100.");
             }
         }
 
