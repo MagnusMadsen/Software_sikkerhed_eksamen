@@ -31,39 +31,42 @@ namespace WebGoatCore.Controllers
         }
 
         [HttpPost("{productId}")]
-        public IActionResult AddOrder(int productId, short quantity)
+        public IActionResult AddOrder(int productId, int quantity)
+    {
+    // Valider input gennem domæneprimitivet
+    var validatedQuantity = new Quantity(quantity);
+
+    var product = _productRepository.GetProductById(productId);
+
+    var cart = GetCart();
+
+    if (!cart.OrderDetails.ContainsKey(productId))
+    {
+        var orderDetail = new OrderDetail()
         {
-            if(quantity <= 0)
-            {
-                return RedirectToAction("Details", "Product", new { productId = productId, quantity = quantity });
-            }
+            Discount = 0.0F,
+            ProductId = productId,
+            Quantity = validatedQuantity,
+            Product = product,
+            UnitPrice = product.UnitPrice
+        };
 
-            var product = _productRepository.GetProductById(productId);
-            
-            var cart = GetCart();
-            if(!cart.OrderDetails.ContainsKey(productId))
-            {
-                var orderDetail = new OrderDetail()
-                {
-                    Discount = 0.0F,
-                    ProductId = productId,
-                    Quantity = quantity,
-                    Product = product,
-                    UnitPrice = product.UnitPrice
-                };
-                cart.OrderDetails.Add(orderDetail.ProductId, orderDetail);
-            }
-            else
-            {
-                var originalOrder = cart.OrderDetails[productId];
-                originalOrder.Quantity += quantity;
-            }
+        cart.OrderDetails.Add(orderDetail.ProductId, orderDetail);
+    }
+    else
+    {
+        var originalOrder = cart.OrderDetails[productId];
 
-            HttpContext.Session.Set("Cart", cart);
+        // Opret ny Quantity så validering også gælder ved opdatering
+        originalOrder.Quantity = new Quantity(
+            originalOrder.Quantity.Value + validatedQuantity.Value
+        );
+    }
 
-            return RedirectToAction("Index");
-        }
+    HttpContext.Session.Set("Cart", cart);
 
+    return RedirectToAction("Index");
+}
         [HttpGet("{productId}")]
         public IActionResult RemoveOrder(int productId)
         {
