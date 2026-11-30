@@ -6,11 +6,11 @@
 | **Forudsætning**  | Kunden har en kunde konto.                                                                                                                                                                                                                                                                                                                                                 |
 | **Eksempel**      | Kunden kan vælge varer fra produktsiden og lægge dem i en indkøbskurv. Under bestillingen skal kunden indtaste de nødvendige oplysninger: navn på modtager, adresse, by, region, postnummer og land. Kunden skal desuden vælge leveringsmetode og kreditkort informationer herunder registeringsnummer, konto nummer, sikkerhedskode, som betalingen skal gennemføres med. |
 
-### Misbrugstilfælde 1: Bestilling af negative antal af varer 
+### Misbrugstilfælde 1: Manipulér vareantallet – forkert ordrebeløb 
 
 | Felt                 | Beskrivelse                                                                                                                   |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| **Misbrugstilfælde** | Bestilling af negative antal af varer                                                                                         |
+| **Misbrugstilfælde** | Manipulér vareantallet – forkert ordrebeløb                                                                                         |
 | **Forudsætning**     | trusselsaktør har adgang til siden med produkter samt indkøbskurv                                                             |
 | **Eksempel**         | ændring af antal af varer til at være negativt som medføre at trusselsaktøren modtager penge istedet for at betale for varen. |
 
@@ -32,7 +32,7 @@ CIA: I indkøbskurven brydes integriteten (I), når et negativt vareantal giver 
 
 | Felt                 | Beskrivelse                                                                                                                      |
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| **Misbrugstilfælde** | Overtagelse af en kunde konto gennem misbrug af loginside                                                                        |
+| **Misbrugstilfælde** | Misbrug af adgang til anden kundes konto                                                                        |
 | **Forudsætning**     | Trusselsaktør har adgang til login siden                                                                                         |
 | **Eksempel**         | Trusselsaktøren har adgang til login og kan misbruge password og brugernavn, trusselsaktør har mulighed for indsættelse af kode. |
 
@@ -52,7 +52,7 @@ CIA: Ved kontoovertagelse brydes fortroligheden (C), når en uvedkommende får a
 ## Misbrugstilfælde 3: Svar på blogindlæg med skadeligt indhold                                                       
 | Felt                 | Beskrivelse                                                                          |
 | -------------------- | ------------------------------------------------------------------------------------ |
-| **Misbrugstilfælde** | Svar på blogindlæg med hensigt på misbrug                                            |
+| **Misbrugstilfælde** | Svar på blogindlæg med skadeligt indhold                                            |
 | **Forudsætning**     | Trusselsaktør har adgang til blog siden.                                             |
 | **Eksempel**         | Trusselsaktøren har adgang til blog siden og kan oprette svar med skadeligt indhold. |
 
