@@ -32,48 +32,7 @@ namespace WebGoatCore.Controllers
             return View(GetCart());
         }
 
-        [HttpPost("{productId}")]
-        public IActionResult AddOrder(int productId, byte quantity)
-        {
-            try
-            {
-                // Valider input gennem domæneprimitivet
-                var validatedQuantity = new Quantity(quantity);
-
-                var product = _productRepository.GetProductById(productId);
-
-                var cart = GetCart();
-
-                if (!cart.OrderDetails.ContainsKey(productId))
-                {
-                    var orderDetail = new OrderDetail()
-                    {
-                        Discount = 0.0F,
-                        ProductId = productId,
-                        Quantity = validatedQuantity.Value,
-                        Product = product,
-                        UnitPrice = product.UnitPrice
-                    };
-
-                    cart.OrderDetails.Add(orderDetail.ProductId, orderDetail);
-                }
-                else
-                {
-                    var originalOrder = cart.OrderDetails[productId];
-
-                    originalOrder.Quantity =
-                        (byte)(originalOrder.Quantity + validatedQuantity.Value);
-                }
-
-                HttpContext.Session.Set("Cart", cart);
-
-                return RedirectToAction("Index");
-            }
-            catch (ArgumentOutOfRangeException)
-            {
-                return BadRequest("Quantity skal være mellem 1 og 100.");
-            }
-        }
+       [HttpPost("{productId}")]
 
         [HttpGet("{productId}")]
         public IActionResult RemoveOrder(int productId)
