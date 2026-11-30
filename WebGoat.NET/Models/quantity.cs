@@ -1,29 +1,28 @@
-using System;
-// her skal quantity oprettes som variabel efter korrekte domæne primitiver og importeres der hvor vi bruger quantity.
-
-
+using System; 
 namespace WebGoatCore.Models
 {
-    
-    public class Quantity
+    public sealed class Quantity
     {
-        public int Quantity {get; private set; }
+        public int Value { get; }
 
-public  quantity()
+        public Quantity(int value)
         {
-            
+            if (value < 0)
+                throw new ArgumentOutOfRangeException(
+                    nameof(value),
+                    "Quantity må ikke være negativ.");
 
+            if (value > 100)
+                throw new ArgumentOutOfRangeException(
+                    nameof(value),
+                    "Quantity må ikke være større end 100.");
 
-            if (quantity > 100)
-
-            {
-                return InvalidDataException(nameof(Quantity),"quantity skal være under 100" );
-            }
-
-
+            Value = value;
         }
-        
 
+        public override string ToString()
+        {
+            return Value.ToString();
+        }
     }
-
 }
