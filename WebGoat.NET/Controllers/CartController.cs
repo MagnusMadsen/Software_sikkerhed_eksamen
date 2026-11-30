@@ -18,10 +18,12 @@ namespace WebGoatCore.Controllers
         private Cart GetCart()
         {
             HttpContext.Session.TryGet<Cart>("Cart", out var cart);
-            if(cart == null)
+
+            if (cart == null)
             {
                 cart = new Cart();
             }
+
             return cart;
         }
 
@@ -32,60 +34,76 @@ namespace WebGoatCore.Controllers
 
         [HttpPost("{productId}")]
         public IActionResult AddOrder(int productId, int quantity)
-    {
-    // Valider input gennem domæneprimitivet
-    var validatedQuantity = new Quantity(quantity);
-
-    var product = _productRepository.GetProductById(productId);
-
-    var cart = GetCart();
-
-    if (!cart.OrderDetails.ContainsKey(productId))
-    {
-        var orderDetail = new OrderDetail()
         {
-            Discount = 0.0F,
-            ProductId = productId,
-            Quantity = validatedQuantity,
-            Product = product,
-            UnitPrice = product.UnitPrice
-        };
+            try
+            {
+                // Valider input gennem domæneprimitivet
+                var validatedQuantity = new Quantity(quantity);
 
-        cart.OrderDetails.Add(orderDetail.ProductId, orderDetail);
-    }
-    else
-    {
-        var originalOrder = cart.OrderDetails[productId];
+                var product = _productRepository.GetProductById(productId);
 
-        // Opret ny Quantity så validering også gælder ved opdatering
-        originalOrder.Quantity = new Quantity(
-            originalOrder.Quantity.Value + validatedQuantity.Value
-        );
-    }
+                var cart = GetCart();
 
-    HttpContext.Session.Set("Cart", cart);
+                if (!cart.OrderDetails.ContainsKey(productId))
+                {
+                    var orderDetail = new OrderDetail()
+                    {
+                        Discount = 0.0F,
+                        ProductId = productId,
+                        Quantity = (short)validatedQuantity.Value,
+                        Product = product,
+                        UnitPrice = product.UnitPrice
+                    };
 
-    return RedirectToAction("Index");
-}
+                    cart.OrderDetails.Add(orderDetail.ProductId, orderDetail);
+                }
+                else
+                {
+                    var originalOrder = cart.OrderDetails[productId];
+
+                    originalOrder.Quantity =
+                        (short)(originalOrder.Quantity + validatedQuantity.Value);
+                }
+
+                HttpContext.Session.Set("Cart", cart);
+
+                return RedirectToAction("Index");
+            }
+            catch (ArgumentOutOfRangeException)
+            {
+                return BadRequest("Quantity skal være mellem 0 og 100.");
+            }
+        }
+
         [HttpGet("{productId}")]
         public IActionResult RemoveOrder(int productId)
         {
             try
             {
                 var cart = GetCart();
+
                 if (!cart.OrderDetails.ContainsKey(productId))
                 {
-                    return View("RemoveOrderError", string.Format("Product {0} was not found in your cart.", productId));
+                    return View(
+                        "RemoveOrderError",
+                        string.Format(
+                            "Product {0} was not found in your cart.",
+                            productId));
                 }
 
                 cart.OrderDetails.Remove(productId);
+
                 HttpContext.Session.Set("Cart", cart);
 
                 Response.Redirect("~/ViewCart.aspx");
             }
             catch (Exception ex)
             {
-                return View("RemoveOrderError", string.Format("An error has occurred: {0}", ex.Message));
+                return View(
+                    "RemoveOrderError",
+                    string.Format(
+                        "An error has occurred: {0}",
+                        ex.Message));
             }
 
             return RedirectToAction("Index");
