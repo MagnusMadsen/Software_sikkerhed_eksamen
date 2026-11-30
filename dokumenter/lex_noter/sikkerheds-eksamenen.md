@@ -8,11 +8,11 @@
 
 ---
 
-## Brugstilfælde: Oprettelse af kundekonto på webgoat.net
+## Brugstilfælde: Oprettelse af kundekonto
 
 | Felt | Beskrivelse |
 |---|---|
-| **Brugstilfælde** | Oprettelse af kundekonto på webgoat.net |
+| **Brugstilfælde** | Oprettelse af kundekonto |
 | **Forudsætning** | Kunden har en aktiv e-mail. |
 | **Eksempel** | Kunden indtaster kontooplysninger såsom brugernavn, e-mail, firmanavn, adgangskode og bekræftelse af adgangskode. Kunden indtaster desuden adresseoplysninger såsom adresse, by, region, postnummer og land. Når kunden har indtastet alle oplysninger og godkendt oprettelsen, bliver kunden sendt videre til forsiden og samtidig logget ind på sin kundekonto. |
 

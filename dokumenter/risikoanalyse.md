@@ -31,7 +31,7 @@ Risiko analysen bliver udarbejdet efter et skema'er sådan vi følger ISO 27005 
 
 
 
-## misbrugstilfælde 1: Bestilling af negativt antal af varer
+## misbrugstilfælde 1: Manipulér vareantallet – forkert ordrebeløb
 
 |            |     |     | **Sandsynlighed** |     |     |     |
 | :--------: | :-: | :-: | :-----------: | :-: | :-: | --- |
@@ -47,7 +47,7 @@ Beregn en risikoscore:
 
 `Risiko = Sandsynlighed × Konsekvens`
 
-* **Bestilling af varer**:  5x4 = **20**
+* **Manipulér vareantallet – forkert ordrebeløb**:  5x4 = **20**
 
 
 kan risikoen overføres?
@@ -60,7 +60,7 @@ kan risikoen minimeres?
 
 der er tekniske foranstaltninger der kan tages i brug som vil mindske risikoen ned til at være meget lav i sandsynlighed og konsekvens.
 
-## misbrugstilfælde 2: misbrug af kundekonto/login
+## misbrugstilfælde 2: Misbrug af adgang til anden kundes konto
 
 
 |            |     |     | **Sandsynlighed** |     |     |     |
@@ -77,7 +77,7 @@ Beregn en risikoscore:
 
 `Risiko = Sandsynlighed × Konsekvens`
 
-* **Bestilling af varer**:  3x3 = **9**
+* **Misbrug af adgang til anden kundes konto**:  3x3 = **9**
 
 
 kan risikoen overføres?
@@ -90,7 +90,7 @@ kan risikoen minimeres?
 der er tekniske foranstaltninger der kan tages i brug som vil mindske risikoen ned til at være meget lav i sandsynlighed og konsekvens.
 
 
-## Misbrugstilfælde 3: misbrug af svar på blogindlæg
+## Misbrugstilfælde 3: Svar på blogindlæg med skadeligt indhold
 
 
 |                |     |     | **Sandsynlighed** |     |     |     |
@@ -106,7 +106,7 @@ Beregn en risikoscore:
 
 `Risiko = Sandsynlighed × Konsekvens`
 
-* **Bestilling af varer**:  4x2 = **8**
+* **Svar på blogindlæg med skadeligt indhold**:  4x2 = **8**
 
 
 

@@ -23,27 +23,27 @@ Den ovenstående model er den vi vil bruge til oprettelse af vores STRIDE model 
 
 ---
 
-## Misbrugstilfælde 1: Bestilling af negativt antal af varer
+## Misbrugstilfælde 1: Manipulér vareantallet – forkert ordrebeløb
 
 
 | ID | Misbrugstilfælde | Berørt systemdel | STRIDE-kategori | Beskrivelse af trussel | Teknisk foranstaltning | CIA-relevans |
 |----|------------------|------------------|-----------------|-----------------------|------------------------|-------------|
-| 1 | Bestilling af negativt antal af varer| Webshop | Tampering - ændring af værdier | Ved ændring af antallet af varer i HTTP requesten til et negativt antal kan det ende ud i at trussels aktøren anskaffer penge istedet for at betale penge | validering af input samt overholdelselse af domæne primitiver|Integrity |
+| 1 | Manipulér vareantallet – forkert ordrebeløb| Webshop | Tampering - ændring af værdier | Ved ændring af antallet af varer i HTTP requesten til et negativt antal kan det ende ud i at trussels aktøren anskaffer penge istedet for at betale penge | validering af input samt overholdelselse af domæne primitiver|Integrity |
 ___ 
 
-## Misbrugstilfælde 2: misbrug af kundekonto/login
+## Misbrugstilfælde 2: Misbrug af adgang til anden kundes konto
 
 | ID | Misbrugstilfælde | Berørt systemdel | STRIDE-kategori | Beskrivelse af trussel | Teknisk foranstaltning | CIA-relevans |
 |----|------------------|------------------|-----------------|-----------------------|------------------------|-------------|
-| 2 |misbrug af kundekonto/login | login siden | Spoofing  | ved at have adgang til login siden med password og brugernavn felter er der mulighed for misbrug af kontoen via bruteforcing, som kan ende med en konto bliver overtaget | her kan vi bruge rate-limiting til at forhindre brute-forcing angreb | Confidentiality  |
+| 2 |Misbrug af adgang til anden kundes konto | login siden | Spoofing  | ved at have adgang til login siden med password og brugernavn felter er der mulighed for misbrug af kontoen via bruteforcing, som kan ende med en konto bliver overtaget | her kan vi bruge rate-limiting til at forhindre brute-forcing angreb | Confidentiality  |
 
 --- 
 
-## Misbrugstilfælde 3: misbrug af svar på blogindlæg
+## Misbrugstilfælde 3: Svar på blogindlæg med skadeligt indhold
 
 | ID  | Misbrugstilfælde              | Berørt systemdel | STRIDE-kategori | Beskrivelse af trussel                                                                                                                                                                          | Teknisk foranstaltning                                                                         | CIA-relevans                |
 | --- | ----------------------------- | ---------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------- |
-| 3   | misbrug af svar på blogindlæg | blog-siden       | Tampering       | Hvis bloggen fortolker kommentarer som som f.eks. HTML eller andet kode, kan en trusselsaktør indsende skadeligt indhold, der ændrer sidens visning for andre besøgende og i nogle tilfælde afslører beskyttede oplysninger | Brug inputvalidering og HTML-kodning ved visning, så kommentarer gengives som almindelig tekst | Confidentiality / Integrity |
+| 3   | Svar på blogindlæg med skadeligt indhold | blog-siden       | Tampering       | Hvis bloggen fortolker kommentarer som som f.eks. HTML eller andet kode, kan en trusselsaktør indsende skadeligt indhold, der ændrer sidens visning for andre besøgende og i nogle tilfælde afslører beskyttede oplysninger | Brug inputvalidering og HTML-kodning ved visning, så kommentarer gengives som almindelig tekst | Confidentiality / Integrity |
 
 
 --- 
