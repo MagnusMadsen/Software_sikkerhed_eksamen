@@ -33,7 +33,7 @@ namespace WebGoatCore.Controllers
         [HttpPost("{productId}")]
         public IActionResult AddOrder(int productId, short quantity)
         {
-            if(quantity <= 0)
+            if(quantity < 1 || quantity > 100)
             {
                 return RedirectToAction("Details", "Product", new { productId = productId, quantity = quantity });
             }
