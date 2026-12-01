@@ -33,6 +33,7 @@ namespace WebGoatCore.Controllers
         [HttpPost("{productId}")]
         public IActionResult AddOrder(int productId, short quantity)
         {
+            // input validering af quantity så vi kun kan tilføje mellem 1 og 100 produkter til kurven
             if(quantity < 1 || quantity > 100)
             {
                 return RedirectToAction("Details", "Product", new { productId = productId, quantity = quantity });
@@ -56,7 +57,14 @@ namespace WebGoatCore.Controllers
             else
             {
                 var originalOrder = cart.OrderDetails[productId];
-                originalOrder.Quantity += quantity;
+                int nytAntal = originalOrder.Quantity + quantity;
+
+                if(nytAntal < 1 || nytAntal > 100)
+                {
+                    return RedirectToAction("Details", "Product", new { productId = productId, quantity = quantity });
+                }
+
+                originalOrder.Quantity = (short)nytAntal;
             }
 
             HttpContext.Session.Set("Cart", cart);
