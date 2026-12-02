@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [security-fixes]
+    branches: [master]
   pull_request:
-    branches: [security-fixes]
+    branches: [master]
 
 permissions:
   contents: read
