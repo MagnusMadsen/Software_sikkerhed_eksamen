@@ -13,3 +13,13 @@ forudsætning: kunde har en kunde konto
 
 
 
+
+
+
+## check liste til 3. december vejledning
+'
+
+-- spørge/læse om security in depth 
+-- lave powerpoints til alle spørgsmål
+-- domæne diagram?
+-- spørge martin om tekst kasser angående stride
