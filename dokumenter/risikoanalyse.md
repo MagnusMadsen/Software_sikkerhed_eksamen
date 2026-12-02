@@ -182,6 +182,10 @@ Hent priser fra varekataloget på serveren, og kontrollér ordrebeløbet før be
 
 ## argument for priotering 
 
-**Manipulering af vareantallet** har den højeste risikoscore i vores analyse med 20 (4 i sandsynlighed × 5 i konsekvens). Et manipuleret vareantal i indkøbskurven kan føre til, at en ordre afregnes til et for lavt beløb, så webshoppen mister indtjening. Det kan også føre til at webshoppen skal betale penge retur for noget de ikke har sendt. Derfor vælger vi at arbejde videre med dette misbrugstilfælde først. 
+**Manipulering af vareantallet** har den højeste risikoscore i vores analyse med 20 (4 i sandsynlighed × 5 i konsekvens). Et manipuleret vareantal i indkøbskurven kan føre til, at en ordre afregnes til et for lavt beløb, så webshoppen mister indtjening. Det kan også føre til at webshoppen skal betale penge retur for noget de ikke har sendt. Misbruget kræver heller ikke avancerede tekniske kompetencer, derfor vælger vi at arbejde videre med dette misbrugstilfælde først. 
 
+Prioriteringen er dog ikke udelukkende baseret på risikoscoren, men også på en række forretningsmæssige oversager. 
 
+Indkøbskurven understøtter webshoppens primære forretningsmål, og manipulation af vareantallet har altså derfor stor betydning, ikke kun i økonomisk tab men også for virksomhedens omdømme og brandværdi hvis kunderne er usikre på brug af hjemmesiden. 
+
+Vi vurderer samtidig, at sårbarheden kan håndteres inden for projektets tidsmæssige rammer.
