@@ -1,90 +1,56 @@
 ﻿
-// Giver adgang til ArgumentOutOfRangeException fra .NET.
-using System;
-// Giver adgang til Quantity, som er klassen, vi tester.
-using WebGoatCore.Models;
-// Giver adgang til xUnits testværktøjer som Theory, InlineData og Assert.
-using Xunit;
+using System;  // Giver adgang til ArgumentOutOfRangeException.
+using WebGoatCore.Models;  // Giver adgang til Quantity.
+using Xunit;  // Giver adgang til Theory, InlineData og Assert.
 
-// Navnerummet placerer klassen blandt modeltestene.
-namespace WebGoatCore.Tests.Models
+namespace WebGoatCore.Tests.Models  // Navnerum til modeltestene.
 {
-    // Samler testmetoderne for Quantity i én klasse.
-    public class QuantityTests
+    public class QuantityTests  // Samler testene for Quantity.
     {
         // Test valid quantity values
-        // xUnit kører testen én gang for hver række med InlineData.
-        [Theory]
-        // 0 er den laveste tilladte værdi.
-        [InlineData(0)]
-        // Tester tallet lige over minimum.
-        [InlineData(1)]
-        // 50 ligger midt i det tilladte interval.
-        [InlineData(50)]
-        // 100 er den højeste tilladte værdi.
-        [InlineData(100)]
-        // value får tallet fra InlineData. void betyder, at metoden kører uden returværdi.
-        public void Quantity_ShouldAcceptValidValues(int value)
+        [Theory]  // xUnit kører testen én gang for hver række med InlineData.
+        [InlineData(0)]  // Laveste tilladte værdi.
+        [InlineData(1)]  // Tallet lige over minimum.
+        [InlineData(50)]  // Midt i det tilladte interval.
+        [InlineData(100)]  // Højeste tilladte værdi.
+        public void Quantity_ShouldAcceptValidValues(int value)  // value får tallet. void angiver ingen returværdi.
         {
-            // new kalder konstruktøren, som validerer tallet.
-            // Med var udleder C# typen Quantity fra det, der står efter =.
-            var quantity = new Quantity(value);
+            var quantity = new Quantity(value);  // Konstruktøren tjekker tallet. C# udleder typen ved var.
 
-            // Assert.Equal får den forventede værdi først og quantity.Value bagefter.
-            // (byte) konverterer value til samme type som quantity.Value.
-            Assert.Equal((byte)value, quantity.Value);
+            Assert.Equal((byte)value, quantity.Value);  // Sammenligner det forventede tal som byte med den gemte værdi.
         }
-        //til at starte actions
+        // til at starte actions
         // Test negative values
-        // Samme test køres for begge negative tal.
-        [Theory]
-        // -1 ligger lige under minimum på 0.
-        [InlineData(-1)]
-        // Tester også et tal længere under minimum.
-        [InlineData(-100)]
-        // xUnit sender det negative tal ind gennem parameteren value.
-        public void Quantity_ShouldRejectNegativeValues(int value)
+        [Theory]  // Kører samme test for begge negative tal.
+        [InlineData(-1)]  // Tallet lige under den nedre grænse på 0.
+        [InlineData(-100)]  // Et tal længere under grænsen.
+        public void Quantity_ShouldRejectNegativeValues(int value)  // value er det negative tal fra InlineData.
         {
-            // Assert.Throws kræver, at konstruktøren kaster ArgumentOutOfRangeException.
-            Assert.Throws<ArgumentOutOfRangeException>(
-                // Lambdaen () => udsætter oprettelsen, til xUnit kalder funktionen.
-                () => new Quantity(value));
+            Assert.Throws<ArgumentOutOfRangeException>(  // Kræver, at konstruktøren kaster den angivne undtagelse.
+                () => new Quantity(value));  // Lambdaen udsætter oprettelsen, til xUnit kalder funktionen.
         }
 
         // Test values above 100
-        // Køres én gang for hvert tal over maksimum i testdataene.
-        [Theory]
-        // 101 er det første heltal over grænsen på 100.
-        [InlineData(101)]
-        // Tester også et tal længere over grænsen.
-        [InlineData(200)]
-        // value er den værdi over 100, som metoden skal prøve med.
-        public void Quantity_ShouldRejectValuesAbove100(int value)
+        [Theory]  // Kører én gang for hvert tal over maksimum i testdataene.
+        [InlineData(101)]  // Det første heltal over grænsen på 100.
+        [InlineData(200)]  // Et tal længere over grænsen.
+        public void Quantity_ShouldRejectValuesAbove100(int value)  // value er tallet over 100 fra InlineData.
         {
-            // Tal over den øvre grænse skal give samme undtagelse som negative tal.
-            Assert.Throws<ArgumentOutOfRangeException>(
-                // xUnit kalder funktionen og kan fange undtagelsen fra konstruktøren.
-                () => new Quantity(value));
+            Assert.Throws<ArgumentOutOfRangeException>(  // Forventer samme undtagelse som ved negative tal.
+                () => new Quantity(value));  // xUnit kalder funktionen og kan fange undtagelsen.
         }
 
         // Test ToString()
-        // Kører testen én gang for hvert par af tal og forventet tekst.
-        [Theory]
-        // Tjekker tekstresultatet for den laveste tilladte værdi.
-        [InlineData(0, "0")]
-        // Tjekker en værdi mellem de to grænser.
-        [InlineData(50, "50")]
-        // Tjekker tekstresultatet for den højeste tilladte værdi.
-        [InlineData(100, "100")]
-        // value er tallet, og expected er den forventede tekst fra samme række.
+        [Theory]  // Kører én gang for hvert par af tal og forventet tekst.
+        [InlineData(0, "0")]  // Tjekker den nedre grænse som tekst.
+        [InlineData(50, "50")]  // Tjekker et tal mellem de to grænser.
+        [InlineData(100, "100")]  // Tjekker den øvre grænse som tekst.
         public void Quantity_ToString_ShouldReturnValue(
-            int value, string expected)
+            int value, string expected)  // value er tallet, og expected er den forventede tekst.
         {
-            // Opretter en Quantity med det tal, vi vil have som tekst.
-            var quantity = new Quantity(value);
+            var quantity = new Quantity(value);  // Opretter en Quantity med tallet, vi vil have som tekst.
 
-            // Sammenligner den forventede tekst med det, som ToString() returnerer.
-            Assert.Equal(expected, quantity.ToString());
+            Assert.Equal(expected, quantity.ToString());  // Sammenligner den forventede tekst med resultatet.
         }
     }
 }
