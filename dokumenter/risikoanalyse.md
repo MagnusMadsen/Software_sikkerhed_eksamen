@@ -120,6 +120,60 @@ kan risikoen minimeres?
 der er tekniske foranstaltninger der kan tages i brug som vil mindske risikoen ned til at være meget lav i sandsynlighed og konsekvens.
 
 
+## Misbrugstilfælde 4: Tyveri af kundeoplysninger
+
+|                |     |     | **Sandsynlighed** |     |     |     |
+| :------------: | :-: | :-: | :---------------: | :-: | :-: | --- |
+|                |     |  1  |         2         |  3  |  4  |  5  |
+|                |  1  |     |                   |     |     |     |
+| **Konsekvens** |  2  |     |                   |     |     |     |
+|                |  3  |     |                   |     |     |     |
+|                |  4  |     |                   |     |     |     |
+|                |  5  |     |                   |     |     |     |
+
+Beregn en risikoscore:
+
+`Risiko = Sandsynlighed × Konsekvens`
+
+* **Tyveri af kundeoplysninger** – Afventer vurdering af sandsynlighed og konsekvens.
+
+Sandsynligheden afhænger af adgangskontrollen. Konsekvensen afhænger af typen og omfanget af de oplysninger, der kan blive vist.
+
+kan risikoen overføres?
+
+En eventuel risikooverførsel afhænger af, hvilke omkostninger ved et databrud virksomhedens aftaler dækker.
+
+kan risikoen minimeres?
+
+Kontrollér ordreejerskab på serveren, og begræns de oplysninger, der vises.
+
+## Misbrugstilfælde 5: Manipulering af priser
+
+|                |     |     | **Sandsynlighed** |     |     |     |
+| :------------: | :-: | :-: | :---------------: | :-: | :-: | --- |
+|                |     |  1  |         2         |  3  |  4  |  5  |
+|                |  1  |     |                   |     |     |     |
+| **Konsekvens** |  2  |     |                   |     |     |     |
+|                |  3  |     |                   |     |     |     |
+|                |  4  |     |                   |     |     |     |
+|                |  5  |     |                   |     |     |     |
+
+Beregn en risikoscore:
+
+`Risiko = Sandsynlighed × Konsekvens`
+
+* **Manipulering af priser** – Afventer vurdering af sandsynlighed og konsekvens.
+
+Sandsynligheden afhænger af, hvordan priser valideres. Konsekvensen afhænger af prisforskellen og antallet af berørte ordrer.
+
+kan risikoen overføres?
+
+En eventuel risikooverførsel afhænger af, hvem der ifølge virksomhedens aftaler bærer tabet ved forkert afregning.
+
+kan risikoen minimeres?
+
+Hent priser fra varekataloget på serveren, og kontrollér ordrebeløbet før betaling.
+
 ---
 
 ---

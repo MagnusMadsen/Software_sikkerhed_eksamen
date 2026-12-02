@@ -16,6 +16,26 @@
 
 CIA: I indkøbskurven brydes integriteten (I), når et negativt vareantal giver en forkert ordresum og kan føre til en uberettiget udbetaling.
 
+### Misbrugstilfælde 4: Tyveri af kundeoplysninger
+
+| Felt | Beskrivelse |
+| --- | --- |
+| **Misbrugstilfælde** | Tyveri af kundeoplysninger |
+| **Forudsætning** | Webshoppen behandler kundeoplysninger i forbindelse med bestilling. |
+| **Eksempel** | En uvedkommende får vist en anden kundes navn og leveringsadresse i forbindelse med en ordre. |
+
+CIA: Fortroligheden (C) brydes, når en uvedkommende får adgang til oplysninger om en anden kunde.
+
+### Misbrugstilfælde 5: Manipulering af priser
+
+| Felt | Beskrivelse |
+| --- | --- |
+| **Misbrugstilfælde** | Manipulering af priser |
+| **Forudsætning** | Webshoppen beregner et ordrebeløb ud fra varernes priser. |
+| **Eksempel** | En vare bliver afregnet til en lavere stykpris end den pris, webshoppen har fastsat. |
+
+CIA: Integriteten (I) brydes, når en ændret stykpris giver et forkert ordrebeløb.
+
 ---
 
 ---

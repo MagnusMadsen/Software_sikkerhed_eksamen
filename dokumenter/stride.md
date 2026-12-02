@@ -10,6 +10,8 @@ Fluebenene viser de relevante STRIDE-kategorier og omfatter mulige følgevirknin
 | **2. Oprettelse af kundekonto** | ✔ | ✔ |  | ✔ |  |  |
 | **3. Svar på blogindlæg** |  | ✔ |  | ✔ |  |  |
 
+Bestilling af varer omfatter også Information Disclosure ved tyveri af kundeoplysninger (ID 4). Manipulering af priser (ID 5) hører under Tampering.
+
 ### Skabelon til vurdering af misbrugstilfælde
 
 | ID  | Misbrugstilfælde          | Berørt systemdel                        | STRIDE-kategori                                                                                          | Beskrivelse af trussel                          | Teknisk foranstaltning                                          | CIA-relevans                               |
@@ -49,3 +51,18 @@ ___
 --- 
 
 
+## Misbrugstilfælde 4: Tyveri af kundeoplysninger
+
+| ID | Misbrugstilfælde | Berørt systemdel | STRIDE-kategori | Beskrivelse af trussel | Teknisk foranstaltning | CIA-relevans |
+| --- | --- | --- | --- | --- | --- | --- |
+| 4 | Tyveri af kundeoplysninger | Webshop og ordredata | Information Disclosure | En uvedkommende får adgang til navn og leveringsadresse fra en anden kundes ordre. | Kontrollér ordreejerskab på serveren, og begræns de oplysninger, der vises. | Confidentiality |
+
+---
+
+## Misbrugstilfælde 5: Manipulering af priser
+
+| ID | Misbrugstilfælde | Berørt systemdel | STRIDE-kategori | Beskrivelse af trussel | Teknisk foranstaltning | CIA-relevans |
+| --- | --- | --- | --- | --- | --- | --- |
+| 5 | Manipulering af priser | Kurv og checkout | Tampering | En ændret stykpris kan give et for lavt ordrebeløb og føre til tab for webshoppen. | Hent priser fra varekataloget på serveren, og kontrollér ordrebeløbet før betaling. | Integrity |
+
+---

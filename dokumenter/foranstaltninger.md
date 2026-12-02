@@ -62,3 +62,15 @@ Hvis regler ikke overholdes skal der f.eks. komme en exception som illegalargume
 ** vil vi beholde anonymt svar mulighed?**
 
 **kan et regex bruges i blog indlæg?**
+
+## ID 4
+
+### Adgangskontrol til ordredata
+
+Serveren skal kontrollere, at den indloggede kunde har adgang til ordren, hver gang den vises. Webshoppen skal kun vise de kundeoplysninger, der er nødvendige for den pågældende funktion.
+
+## ID 5
+
+### Prisberegning på serveren
+
+Serveren skal hente varernes priser fra varekataloget og beregne det samlede ordrebeløb. Hvis der indgår rabatter, skal serveren kontrollere, at de gælder for ordren. Beløbet til betaling skal stemme med det beløb, serveren har beregnet.
