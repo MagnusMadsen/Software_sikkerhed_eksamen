@@ -25,12 +25,12 @@ Den ovenstående model er den vi vil bruge til oprettelse af vores STRIDE model 
 
 ---
 
-## Misbrugstilfælde 1: Manipulér vareantallet – forkert ordrebeløb
+## Misbrugstilfælde 1: Manipulering af vareantallet
 
 
 | ID | Misbrugstilfælde | Berørt systemdel | STRIDE-kategori | Beskrivelse af trussel | Teknisk foranstaltning | CIA-relevans |
 |----|------------------|------------------|-----------------|-----------------------|------------------------|-------------|
-| 1 | Manipulér vareantallet – forkert ordrebeløb| Webshop | Tampering - ændring af værdier | Ved ændring af antallet af varer i HTTP requesten til et negativt antal kan det ende ud i at trussels aktøren anskaffer penge istedet for at betale penge | validering af input samt overholdelselse af domæne primitiver|Integrity |
+| 1 | Manipulering af vareantallet| Webshop | Tampering - ændring af værdier | Ved ændring af antallet af varer i HTTP requesten til et negativt antal kan det ende ud i at trussels aktøren anskaffer penge istedet for at betale penge | validering af input samt overholdelselse af domæne primitiver|Integrity |
 ___ 
 
 ## Misbrugstilfælde 2: Misbrug af adgang til anden kundes konto

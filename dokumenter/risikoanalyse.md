@@ -31,7 +31,7 @@ Risiko analysen bliver udarbejdet efter et skema'er sådan vi følger ISO 27005 
 
 
 
-## misbrugstilfælde 1: Manipulér vareantallet – forkert ordrebeløb
+## misbrugstilfælde 1: Manipulering af vareantallet
 
 |            |     |     | **Sandsynlighed** |     |     |     |
 | :--------: | :-: | :-: | :-----------: | :-: | :-: | --- |
@@ -47,7 +47,7 @@ Beregn en risikoscore:
 
 `Risiko = Sandsynlighed × Konsekvens`
 
-* **Manipulér vareantallet – forkert ordrebeløb**:  5x4 = **20**
+* **Manipulering af vareantallet**:  5x4 = **20**
 
 
 kan risikoen overføres?

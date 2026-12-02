@@ -6,11 +6,11 @@
 | **Forudsætning**  | Kunden har en kunde konto.                                                                                                                                                                                                                                                                                                                                                 |
 | **Eksempel**      | Kunden kan vælge varer fra produktsiden og lægge dem i en indkøbskurv. Under bestillingen skal kunden indtaste de nødvendige oplysninger: navn på modtager, adresse, by, region, postnummer og land. Kunden skal desuden vælge leveringsmetode og kreditkort informationer herunder registeringsnummer, konto nummer, sikkerhedskode, som betalingen skal gennemføres med. |
 
-### Misbrugstilfælde 1: Manipulér vareantallet – forkert ordrebeløb 
+### Misbrugstilfælde 1: Manipulering af vareantallet 
 
 | Felt                 | Beskrivelse                                                                                                                   |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| **Misbrugstilfælde** | Manipulér vareantallet – forkert ordrebeløb                                                                                         |
+| **Misbrugstilfælde** | Manipulering af vareantallet                                                                                         |
 | **Forudsætning**     | trusselsaktør har adgang til siden med produkter samt indkøbskurv                                                             |
 | **Eksempel**         | ændring af antal af varer til at være negativt som medføre at trusselsaktøren modtager penge istedet for at betale for varen. |
 
