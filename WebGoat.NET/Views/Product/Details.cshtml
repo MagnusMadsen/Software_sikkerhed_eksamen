@@ -30,6 +30,10 @@
             {
                 <label for="Quantity" style="color: red;">Quantity must be a positive number</label>
             }
+            @if (TempData["CartQuantityError"] is string quantityError)
+            {
+                <span class="field-validation-error" role="alert">@quantityError</span>
+            }
             <input type="submit" value="Add to cart">
         </form>
     }

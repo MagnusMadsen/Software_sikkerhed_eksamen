@@ -40,10 +40,18 @@ namespace WebGoatCore.Controllers
         [HttpPost("{productId}")]
         public IActionResult AddOrder(int productId, short quantity)
         {
+            const string quantityLimitMessage = "Du kan højst have 100 stk. af samme vare i kurven.";
+
             // input validering af quantity så vi kun kan tilføje mellem 1 og 100 produkter til kurven
-            if(quantity < 1 || quantity > 100)
+            if(quantity < 1)
             {
                 // Send browseren tilbage til produktsiden ved et ugyldigt antal.
+                return RedirectToAction("Details", "Product", new { productId = productId, quantity = quantity });
+            }
+
+            if(quantity > 100)
+            {
+                TempData["CartQuantityError"] = quantityLimitMessage;
                 return RedirectToAction("Details", "Product", new { productId = productId, quantity = quantity });
             }
 
@@ -73,8 +81,14 @@ namespace WebGoatCore.Controllers
 
                 // input validering af quantity så der kun kan være mellem 1 og 100 produkter i kurven
                 // Grænsen på 100 gælder antallet af denne ene vare.
-                if(nytAntal < 1 || nytAntal > 100)
+                if(nytAntal < 1)
                 {
+                    return RedirectToAction("Details", "Product", new { productId = productId, quantity = quantity });
+                }
+
+                if(nytAntal > 100)
+                {
+                    TempData["CartQuantityError"] = quantityLimitMessage;
                     return RedirectToAction("Details", "Product", new { productId = productId, quantity = quantity });
                 }
 
