@@ -18,5 +18,3 @@ namespace WebGoatCore
                 });
     }
 }
-
-//well well well 

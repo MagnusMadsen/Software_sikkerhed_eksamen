@@ -18,10 +18,12 @@ namespace WebGoatCore.Controllers
         private Cart GetCart()
         {
             HttpContext.Session.TryGet<Cart>("Cart", out var cart);
-            if(cart == null)
+
+            if (cart == null)
             {
                 cart = new Cart();
             }
+
             return cart;
         }
 
@@ -30,39 +32,50 @@ namespace WebGoatCore.Controllers
             return View(GetCart());
         }
 
-        [HttpPost("{productId}")]
-        public IActionResult AddOrder(int productId, short quantity)
+       [HttpPost("{productId}")]
+
+        public IActionResult AddOrder(int productId, byte quantity)
         {
-            if(quantity <= 0)
+            try
             {
-                return RedirectToAction("Details", "Product", new { productId = productId, quantity = quantity });
-            }
+                // Valider input gennem domæneprimitivet
+                var validatedQuantity = new Quantity(quantity);
 
-            var product = _productRepository.GetProductById(productId);
-            
-            var cart = GetCart();
-            if(!cart.OrderDetails.ContainsKey(productId))
-            {
-                var orderDetail = new OrderDetail()
+                var product = _productRepository.GetProductById(productId);
+
+                var cart = GetCart();
+
+                if (!cart.OrderDetails.ContainsKey(productId))
                 {
-                    Discount = 0.0F,
-                    ProductId = productId,
-                    Quantity = quantity,
-                    Product = product,
-                    UnitPrice = product.UnitPrice
-                };
-                cart.OrderDetails.Add(orderDetail.ProductId, orderDetail);
+                    var orderDetail = new OrderDetail()
+                    {
+                        Discount = 0.0F,
+                        ProductId = productId,
+                        Quantity = validatedQuantity.Value,
+                        Product = product,
+                        UnitPrice = product.UnitPrice
+                    };
+
+                    cart.OrderDetails.Add(orderDetail.ProductId, orderDetail);
+                }
+                else
+                {
+                    var originalOrder = cart.OrderDetails[productId];
+
+                    originalOrder.Quantity =
+                        (byte)(originalOrder.Quantity + validatedQuantity.Value);
+                }
+
+                HttpContext.Session.Set("Cart", cart);
+
+                return RedirectToAction("Index");
             }
-            else
+            catch (ArgumentOutOfRangeException)
             {
-                var originalOrder = cart.OrderDetails[productId];
-                originalOrder.Quantity += quantity;
+                return BadRequest("Quantity skal være mellem 1 og 100.");
             }
-
-            HttpContext.Session.Set("Cart", cart);
-
-            return RedirectToAction("Index");
         }
+
 
         [HttpGet("{productId}")]
         public IActionResult RemoveOrder(int productId)
@@ -70,19 +83,29 @@ namespace WebGoatCore.Controllers
             try
             {
                 var cart = GetCart();
+
                 if (!cart.OrderDetails.ContainsKey(productId))
                 {
-                    return View("RemoveOrderError", string.Format("Product {0} was not found in your cart.", productId));
+                    return View(
+                        "RemoveOrderError",
+                        string.Format(
+                            "Product {0} was not found in your cart.",
+                            productId));
                 }
 
                 cart.OrderDetails.Remove(productId);
+
                 HttpContext.Session.Set("Cart", cart);
 
                 Response.Redirect("~/ViewCart.aspx");
             }
             catch (Exception ex)
             {
-                return View("RemoveOrderError", string.Format("An error has occurred: {0}", ex.Message));
+                return View(
+                    "RemoveOrderError",
+                    string.Format(
+                        "An error has occurred: {0}",
+                        ex.Message));
             }
 
             return RedirectToAction("Index");
