@@ -73,7 +73,7 @@ der er tekniske foranstaltninger der kan tages i brug som vil mindske risikoen n
 |            |  5  |     |               |     |     |     |
 
 
-Beregn en risikoscore:
+Beregn en risikoscore: 9 
 
 `Risiko = Sandsynlighed × Konsekvens`
 
@@ -102,7 +102,7 @@ der er tekniske foranstaltninger der kan tages i brug som vil mindske risikoen n
 |                |  4  |     |                   |     |     |     |
 |                |  5  |     |                   |     |     |     |
 
-Beregn en risikoscore:
+Beregn en risikoscore: 6
 
 `Risiko = Sandsynlighed × Konsekvens`
 
@@ -126,12 +126,12 @@ der er tekniske foranstaltninger der kan tages i brug som vil mindske risikoen n
 | :------------: | :-: | :-: | :---------------: | :-: | :-: | --- |
 |                |     |  1  |         2         |  3  |  4  |  5  |
 |                |  1  |     |                   |     |     |     |
-| **Konsekvens** |  2  |     |                   |     |     |     |
+| **Konsekvens** |  2  |     |                   |     |  x  |     |
 |                |  3  |     |                   |     |     |     |
 |                |  4  |     |                   |     |     |     |
 |                |  5  |     |                   |     |     |     |
 
-Beregn en risikoscore:
+Beregn en risikoscore: 8
 
 `Risiko = Sandsynlighed × Konsekvens`
 
@@ -156,9 +156,9 @@ Kontrollér ordreejerskab på serveren, og begræns de oplysninger, der vises.
 | **Konsekvens** |  2  |     |                   |     |     |     |
 |                |  3  |     |                   |     |     |     |
 |                |  4  |     |                   |     |     |     |
-|                |  5  |     |                   |     |     |     |
+|                |  5  |     |                   |  x  |     |     |
 
-Beregn en risikoscore:
+Beregn en risikoscore: 15
 
 `Risiko = Sandsynlighed × Konsekvens`
 
@@ -182,6 +182,6 @@ Hent priser fra varekataloget på serveren, og kontrollér ordrebeløbet før be
 
 ## argument for priotering 
 
-Prioiteringen er baseret på hvad regnestykket sandsynlighed x konsvekens er, det tilfælde der har det højeste tal efter regnestykket er altså højest prioiteret, ikke fordi det har størst sandsynlighed eller størst konsekvens, men fordi sammenlagt bliver det den højeste nævner, som medføre at det har den største risiko for firmaet. 
+**Manipulering af vareantallet** har den højeste risikoscore i vores analyse med 20 (4 i sandsynlighed × 5 i konsekvens). Et manipuleret vareantal i indkøbskurven kan føre til, at en ordre afregnes til et for lavt beløb, så webshoppen mister indtjening. Det kan også føre til at webshoppen skal betale penge retur for noget de ikke har sendt. Derfor vælger vi at arbejde videre med dette misbrugstilfælde først. 
 
-vi er endt med den vi er fordi __
+
