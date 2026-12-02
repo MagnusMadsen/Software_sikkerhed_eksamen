@@ -35,11 +35,23 @@ Fordelen er at ved oprettelse af domæne primitiver kan de bruges i de API'er ma
 det er vigtigt ikke at give Domæne primitiver direkte til frontend'en, det er her en DTO klasse kommer ind og frakobler domæne primitivet, reglerne kan stadig overholdes i en DTO, men DTO'en er det eneste vi præsentere, sådan man kan udvikle back'enden uden at bekymre sig over f.eks. en RESt api i frontend'en.
 
 
-## ID 2 
+## ID 2
+
+### Adgangskontrol til ordredata
+
+Serveren skal kontrollere, at den indloggede kunde har adgang til ordren, hver gang den vises. Webshoppen skal kun vise de kundeoplysninger, der er nødvendige for den pågældende funktion.
 
 
 
-## ID 3 
+## ID 3
+
+### Prisberegning på serveren
+
+Serveren skal hente varernes priser fra varekataloget og beregne det samlede ordrebeløb. Hvis der indgår rabatter, skal serveren kontrollere, at de gælder for ordren. Beløbet til betaling skal stemme med det beløb, serveren har beregnet.
+
+## ID 4 
+
+## ID 5 
 
 Til at forhindre misbrug af svar på blog indlæg er det muligt gennem overholdelse af sikkerhedsprincippier som input validering og input sanitering sådan at intet indsat i disse felter bliver anset som kode. 
 
@@ -62,15 +74,3 @@ Hvis regler ikke overholdes skal der f.eks. komme en exception som illegalargume
 ** vil vi beholde anonymt svar mulighed?**
 
 **kan et regex bruges i blog indlæg?**
-
-## ID 4
-
-### Adgangskontrol til ordredata
-
-Serveren skal kontrollere, at den indloggede kunde har adgang til ordren, hver gang den vises. Webshoppen skal kun vise de kundeoplysninger, der er nødvendige for den pågældende funktion.
-
-## ID 5
-
-### Prisberegning på serveren
-
-Serveren skal hente varernes priser fra varekataloget og beregne det samlede ordrebeløb. Hvis der indgår rabatter, skal serveren kontrollere, at de gælder for ordren. Beløbet til betaling skal stemme med det beløb, serveren har beregnet.

@@ -16,7 +16,7 @@
 
 CIA: I indkøbskurven brydes integriteten (I), når et negativt vareantal giver en forkert ordresum og kan føre til en uberettiget udbetaling.
 
-### Misbrugstilfælde 4: Tyveri af kundeoplysninger
+### Misbrugstilfælde 2: Tyveri af kundeoplysninger
 
 | Felt | Beskrivelse |
 | --- | --- |
@@ -26,7 +26,7 @@ CIA: I indkøbskurven brydes integriteten (I), når et negativt vareantal giver 
 
 CIA: Fortroligheden (C) brydes, når en uvedkommende får adgang til oplysninger om en anden kunde.
 
-### Misbrugstilfælde 5: Manipulering af priser
+### Misbrugstilfælde 3: Manipulering af priser
 
 | Felt | Beskrivelse |
 | --- | --- |
@@ -48,7 +48,7 @@ CIA: Integriteten (I) brydes, når en ændret stykpris giver et forkert ordrebel
 | **Forudsætning**  | Kunden har en aktiv e-mail.                                                                                                                                                                                                                                                                                                                                  |
 | **Eksempel**      | Kunden indtaster kontooplysninger: brugernavn, e-mail, firmanavn, adgangskode og bekræftelse af adgangskode. Kunden indtaster desuden adresse oplysninger, adresse, by, region, postnummer og land. Når kunden har indtastet alle oplysninger og godkendt oprettelsen, skal kunden sendes videre til forsiden og samtidig logges ind på sin kundekonto. |
 
-### Misbrugstilfælde 2:  Misbrug af adgang til anden kundes konto
+### Misbrugstilfælde 4:  Misbrug af adgang til anden kundes konto
 
 | Felt                 | Beskrivelse                                                                                                                      |
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -69,7 +69,7 @@ CIA: Ved kontoovertagelse brydes fortroligheden (C), når en uvedkommende får a
 | **Forudsætning**  | Har adgang til blog siden                                                                                                                                                                                                                           |
 | **Eksempel**  |  Skal have mulighed for at skrive og indsende kommentarer til virksomhedens blogindlæg. Dette skal kunne foregå enten ved, at kunden er logget ind med sin egen konto, eller ved at brugeren kan indsende et svar uden at skulle være logget ind. ind. |
 
-## Misbrugstilfælde 3: Svar på blogindlæg med skadeligt indhold                                                       
+## Misbrugstilfælde 5: Svar på blogindlæg med skadeligt indhold                                                       
 | Felt                 | Beskrivelse                                                                          |
 | -------------------- | ------------------------------------------------------------------------------------ |
 | **Misbrugstilfælde** | Svar på blogindlæg med skadeligt indhold                                            |
