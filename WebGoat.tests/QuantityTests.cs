@@ -19,7 +19,7 @@ namespace WebGoatCore.Tests.Models
 
             Assert.Equal((byte)value, quantity.Value);
         }
-//til at starte actions
+        //til at starte actions
         // Test negative values
         [Theory]
         [InlineData(-1)]
