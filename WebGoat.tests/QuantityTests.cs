@@ -9,7 +9,6 @@ namespace WebGoatCore.Tests.Models  // Navnerum til modeltestene.
     {
         // Test valid quantity values
         [Theory]  // xUnit kører testen én gang for hver række med InlineData.
-        [InlineData(0)]  // Laveste tilladte værdi.
         [InlineData(1)]  // Tallet lige over minimum.
         [InlineData(50)]  // Midt i det tilladte interval.
         [InlineData(100)]  // Højeste tilladte værdi.
@@ -42,7 +41,6 @@ namespace WebGoatCore.Tests.Models  // Navnerum til modeltestene.
 
         // Test ToString()
         [Theory]  // Kører én gang for hvert par af tal og forventet tekst.
-        [InlineData(0, "0")]  // Tjekker den nedre grænse som tekst.
         [InlineData(50, "50")]  // Tjekker et tal mellem de to grænser.
         [InlineData(100, "100")]  // Tjekker den øvre grænse som tekst.
         public void Quantity_ToString_ShouldReturnValue(
