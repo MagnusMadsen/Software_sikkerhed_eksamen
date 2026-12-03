@@ -32,54 +32,60 @@ namespace WebGoatCore.Controllers
             return View(GetCart());
         }
 
-  [HttpPost("{productId}")]
-public IActionResult AddOrder(int productId, byte quantity)
-{
-    try
-    {
-        var validatedQuantity = new Quantity(quantity);
-
-        var product = _productRepository.GetProductById(productId);
-
-        var cart = GetCart();
-
-        if (!cart.OrderDetails.ContainsKey(productId))
+        [HttpPost("{productId}")]
+        public IActionResult AddOrder(int productId, int quantity)
         {
-            var orderDetail = new OrderDetail()
+            // Kontroller om model binding er lykkedes
+            if (!ModelState.IsValid)
             {
-                Discount = 0.0F,
-                ProductId = productId,
-                Quantity = validatedQuantity.Value,
-                Product = product,
-                UnitPrice = product.UnitPrice
-            };
+                return BadRequest("Ugyldigt input.");
+            }
 
-            cart.OrderDetails.Add(orderDetail.ProductId, orderDetail);
+            try
+            {
+                // Valider input gennem domæneprimitivet
+                var validatedQuantity = new Quantity(quantity);
+
+                var product = _productRepository.GetProductById(productId);
+
+                var cart = GetCart();
+
+                if (!cart.OrderDetails.ContainsKey(productId))
+                {
+                    var orderDetail = new OrderDetail()
+                    {
+                        Discount = 0.0F,
+                        ProductId = productId,
+                        Quantity = validatedQuantity.Value,
+                        Product = product,
+                        UnitPrice = product.UnitPrice
+                    };
+
+                    cart.OrderDetails.Add(orderDetail.ProductId, orderDetail);
+                }
+                else
+                {
+                    var originalOrder = cart.OrderDetails[productId];
+
+                    var newQuantity =
+                        originalOrder.Quantity +
+                        validatedQuantity.Value;
+
+                    // Valider den samlede mængde
+                    var validatedNewQuantity = new Quantity(newQuantity);
+
+                    originalOrder.Quantity = validatedNewQuantity.Value;
+                }
+
+                HttpContext.Session.Set("Cart", cart);
+
+                return RedirectToAction("Index");
+            }
+            catch (ArgumentOutOfRangeException)
+            {
+                return BadRequest("Quantity skal være mellem 1 og 100.");
+            }
         }
-        else
-        {
-            var originalOrder = cart.OrderDetails[productId];
-
-            var newQuantity =
-                originalOrder.Quantity +
-                validatedQuantity.Value;
-
-            // Valider den samlede mængde
-            new Quantity(newQuantity);
-
-            originalOrder.Quantity = (byte)newQuantity;
-        }
-
-        HttpContext.Session.Set("Cart", cart);
-
-        return RedirectToAction("Index");
-    }
-    catch (ArgumentOutOfRangeException)
-    {
-        return BadRequest("Quantity skal være mellem 0 og 100.");
-    }
-}
-
 
         [HttpGet("{productId}")]
         public IActionResult RemoveOrder(int productId)
