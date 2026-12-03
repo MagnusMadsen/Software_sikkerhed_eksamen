@@ -24,4 +24,6 @@ forudsætning: kunde har en kunde konto
 -- domæne diagram?
 -- spørge martin om tekst kasser angående stride
 -- indsnævret stride til et checkmark per misbrugstilfælde -- spørg martin
--
+
+
+-- er vi tvunget til at snakke om vores gennemførte brugstilfælde i spørgsmål  eller er det et problem vi så snakker om det to gange
