@@ -27,3 +27,9 @@ forudsætning: kunde har en kunde konto
 
 
 -- er vi tvunget til at snakke om vores gennemførte brugstilfælde i spørgsmål  eller er det et problem vi så snakker om det to gange
+
+
+
+-- live demo vs powerpoint
+
+
