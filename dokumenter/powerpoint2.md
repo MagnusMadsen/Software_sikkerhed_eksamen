@@ -7,3 +7,8 @@
 
 -- input validering
 
+-- immutability vs mutability
+
+-- failing securely 
+
+
