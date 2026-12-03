@@ -44,7 +44,7 @@ namespace WebGoatCore.Controllers
         [HttpPost("{productId}")]
         public IActionResult AddOrder(int productId, int quantity)
         {
-            // Kontroller om model binding er lykkedes
+            // Kontroller om model binding er lykkedes.
             // Syntaktisk validering sikrer, at input kan konverteres
             // til de forventede datatyper.
             if (!ModelState.IsValid)
@@ -56,7 +56,7 @@ namespace WebGoatCore.Controllers
 
             try
             {
-                // Valider input gennem domæneprimitivet
+                // Valider input gennem domæneprimitivet.
                 // Semantisk validering sikrer, at quantity
                 // overholder domænets forretningsregel på 1-100.
                 // Et Quantity-objekt kan kun oprettes med en gyldig værdi.
@@ -67,6 +67,15 @@ namespace WebGoatCore.Controllers
 
                 // Henter brugerens eksisterende indkøbskurv.
                 var cart = GetCart();
+
+                // NYT: Semantisk validering af kurvens samlede antal.
+                // Kontrollerer, at det eksisterende antal varer
+                // plus det nye antal ikke overstiger 250.
+                // Afviser requestet, inden kurven bliver ændret.
+                if (cart.TotalQuantity + validatedQuantity.Value > Cart.MaxTotalQuantity)
+                {
+                    return BadRequest("Kurven må maksimalt indeholde 250 varer.");
+                }
 
                 // Kontrollerer, om produktet allerede findes i kurven.
                 if (!cart.OrderDetails.ContainsKey(productId))
@@ -104,7 +113,7 @@ namespace WebGoatCore.Controllers
                         originalOrder.Quantity +
                         validatedQuantity.Value;
 
-                    // Valider den samlede mængde
+                    // Valider den samlede mængde.
                     // Sikrer, at gentagne tilføjelser ikke kan omgå
                     // forretningsreglen om maksimalt 100 af samme produkt.
                     var validatedNewQuantity = new Quantity(newQuantity);
