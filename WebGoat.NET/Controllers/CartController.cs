@@ -45,9 +45,13 @@ namespace WebGoatCore.Controllers
 
                 var cart = GetCart();
 
-                if (!cart.OrderDetails.ContainsKey(productId))
+                if (cart.OrderDetails.TryGetValue(productId, out var cartLine))
                 {
-                    var orderDetail = new OrderDetail()
+                    cartLine.AddQuantity(validatedQuantity);
+                }
+                else
+                {
+                    cartLine = new CartLine()
                     {
                         Discount = 0.0F,
                         ProductId = productId,
@@ -56,14 +60,7 @@ namespace WebGoatCore.Controllers
                         UnitPrice = product.UnitPrice
                     };
 
-                    cart.OrderDetails.Add(orderDetail.ProductId, orderDetail);
-                }
-                else
-                {
-                    var originalOrder = cart.OrderDetails[productId];
-
-                    originalOrder.Quantity =
-                        (byte)(originalOrder.Quantity + validatedQuantity.Value);
+                    cart.OrderDetails.Add(productId, cartLine);
                 }
 
                 HttpContext.Session.Set("Cart", cart);
@@ -72,7 +69,7 @@ namespace WebGoatCore.Controllers
             }
             catch (ArgumentOutOfRangeException)
             {
-                return BadRequest("Quantity skal være mellem 1 og 100.");
+                return BadRequest($"Du kan højst have {CartQuantity.Maximum} stk. af samme vare i kurven.");
             }
         }
 
