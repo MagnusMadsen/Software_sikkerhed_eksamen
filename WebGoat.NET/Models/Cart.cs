@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
+using Newtonsoft.Json;
 
 namespace WebGoatCore.Models
 {
@@ -14,15 +14,18 @@ namespace WebGoatCore.Models
         private Dictionary<int, OrderDetail> _orderDetails =
             new Dictionary<int, OrderDetail>();
 
+        // Sikrer, at Newtonsoft.Json anvender vores setter
+        // ved deserialisering af kurven fra sessionen.
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
         public IDictionary<int, OrderDetail> OrderDetails
         {
-            // Returnerer skrivebeskyttede kopier af ordrelinjerne.
+            // Returnerer kopier af ordrelinjerne, så kurvens
+            // interne tilstand ikke kan ændres direkte.
             get
             {
-                return new ReadOnlyDictionary<int, OrderDetail>(
-                    _orderDetails.ToDictionary(
-                        item => item.Key,
-                        item => CopyOrderDetail(item.Value)));
+                return _orderDetails.ToDictionary(
+                    item => item.Key,
+                    item => CopyOrderDetail(item.Value));
             }
 
             // Validerer kurvens indhold ved indlæsning fra sessionen.
