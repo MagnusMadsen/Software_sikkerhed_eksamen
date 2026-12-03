@@ -8,11 +8,11 @@ namespace WebGoatCore.Models
 
         public Quantity(int value)
         {
-            if (value < - 0)
+            if (value < 1)
             {
                 throw new ArgumentOutOfRangeException(
                     nameof(value),
-                    "Quantity må ikke være negativ.");
+                    "Quantity må ikke være mindre end 1.");
             }
 
             if (value > 100)
