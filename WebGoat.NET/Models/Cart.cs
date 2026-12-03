@@ -8,7 +8,7 @@ namespace WebGoatCore.Models
     public class Cart
     {
         // Maksimalt antal varer i hele indkøbskurven.
-        public const int MaxTotalQuantity = 100;
+        public const int MaxTotalQuantity = 250;
 
         // Indkapsler kurvens interne tilstand.
         private Dictionary<int, OrderDetail> _orderDetails =
