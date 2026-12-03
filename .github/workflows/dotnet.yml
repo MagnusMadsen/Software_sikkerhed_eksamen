@@ -50,6 +50,9 @@ jobs:
   snyk:
     name: Snyk Code Scan
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
 
     steps:
       - name: Checkout repository
@@ -73,6 +76,6 @@ jobs:
           test -f snyk-code.sarif
 
       - name: Upload SARIF Results
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: snyk-code.sarif
