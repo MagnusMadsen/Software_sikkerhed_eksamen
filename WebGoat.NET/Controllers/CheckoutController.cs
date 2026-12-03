@@ -130,7 +130,14 @@ namespace WebGoatCore.Controllers
                 ShipRegion = model.Region,
                 ShipPostalCode = model.PostalCode,
                 ShipCountry = model.Country,
-                OrderDetails = model.Cart.OrderDetails.Values.ToList(),
+                OrderDetails = model.Cart.OrderDetails.Values.Select(line => new OrderDetail
+                {
+                    Discount = line.Discount,
+                    ProductId = line.ProductId,
+                    Quantity = line.Quantity,
+                    Product = line.Product,
+                    UnitPrice = line.UnitPrice
+                }).ToList(),
                 CustomerId = customer.CustomerId,
                 OrderDate = DateTime.Now,
                 RequiredDate = DateTime.Now.AddDays(7),
