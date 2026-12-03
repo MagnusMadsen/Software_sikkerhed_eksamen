@@ -135,7 +135,7 @@ namespace WebGoatCore.Controllers
                 Product = product,
             });
         }
-
+        
         private string GetImageUrlForProduct(Product product)
         {
             var imageUrl = $"/Images/ProductImages/{product.ProductId}.jpg";

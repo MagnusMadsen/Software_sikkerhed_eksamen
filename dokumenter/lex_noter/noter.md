@@ -24,4 +24,3 @@ forudsætning: kunde har en kunde konto
 -- domæne diagram?
 -- spørge martin om tekst kasser angående stride
 -- indsnævret stride til et checkmark per misbrugstilfælde -- spørg martin
--- 
