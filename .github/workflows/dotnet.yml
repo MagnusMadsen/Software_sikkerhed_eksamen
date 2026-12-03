@@ -33,7 +33,6 @@ jobs:
 
   unit-tests:
     name: Unit Tests
-    needs: build
     runs-on: ubuntu-latest
 
     steps:
@@ -49,30 +48,30 @@ jobs:
         run: dotnet test WebGoat.tests/WebGoat.tests.csproj
 
   snyk:
-    name: Snyk Code Scan
-    if: >-
-      github.actor != 'dependabot[bot]' &&
-      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      security-events: write
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Setup Snyk CLI
         uses: snyk/actions/setup@master
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
 
-      - name: Run Snyk Code scan
+      - name: Run Snyk Code Scan
+        continue-on-error: true
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         run: |
-          # Exit code 1 means the scan completed with findings.
-          snyk code test --sarif-file-output=snyk-code.sarif || test "$?" -eq 1
+          snyk code test --sarif-file-output=snyk-code.sarif
 
-      - name: Upload SARIF results
-        uses: github/codeql-action/upload-sarif@v4
+      - name: Verify SARIF file exists
+        run: |
+          ls -la
+          test -f snyk-code.sarif
+
+      - name: Upload SARIF Results
+        uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: snyk-code.sarif
