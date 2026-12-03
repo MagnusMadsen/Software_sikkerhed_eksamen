@@ -48,6 +48,7 @@ jobs:
         run: dotnet test WebGoat.tests/WebGoat.tests.csproj
 
   snyk:
+    name: Snyk Code Scan
     runs-on: ubuntu-latest
 
     steps:
