@@ -13,7 +13,7 @@ namespace WebGoatCore.Models
 
         public double UnitPrice { get; set; }
 
-        public virtual byte Quantity { get; set; }
+        public byte Quantity { get; set; }
 
         public float Discount { get; set; }
 
