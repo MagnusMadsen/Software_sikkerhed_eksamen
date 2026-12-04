@@ -49,6 +49,6 @@ namespace WebGoatCore.Tests.Models  // Navnerum til modeltestene.
             var quantity = new Quantity(value);  // Opretter en Quantity med tallet, vi vil have som tekst.
 
             Assert.Equal(expected, quantity.ToString());  // Sammenligner den forventede tekst med resultatet.
-        }
+        }                                   
     }
 }
