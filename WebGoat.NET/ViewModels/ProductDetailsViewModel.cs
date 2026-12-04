@@ -16,3 +16,5 @@ namespace WebGoatCore.ViewModels
         public Quantity Quantity { get; set; }
     }
 }
+
+
