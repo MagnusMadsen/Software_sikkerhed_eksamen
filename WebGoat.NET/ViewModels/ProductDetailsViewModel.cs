@@ -13,6 +13,6 @@ namespace WebGoatCore.ViewModels
 
         [Range(1, int.MaxValue, ErrorMessage = "Only positive number allowed")]
         [Required]
-        public short Quantity { get; set; }
+        public Quantity Quantity { get; set; }
     }
 }
