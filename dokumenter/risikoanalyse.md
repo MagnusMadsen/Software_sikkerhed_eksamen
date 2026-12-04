@@ -33,6 +33,10 @@ Risiko analysen bliver udarbejdet efter et skema'er sådan vi følger ISO 27005 
 
 ## misbrugstilfælde 1: Manipulering af vareantallet
 
+**CIA**
+
+Integriteten (I) brydes, når et ugyldigt vareantal giver en forkert ordresum. Webshoppen kan derfor ende med at opkræve for lidt eller udbetale penge uberettiget.
+
 |            |     |     | **Sandsynlighed** |     |     |     |
 | :--------: | :-: | :-: | :-----------: | :-: | :-: | --- |
 |            |     |  1  |       2       |  3  |  4  | 5   |
@@ -62,6 +66,10 @@ der er tekniske foranstaltninger der kan tages i brug som vil mindske risikoen n
 
 ## Misbrugstilfælde 2: Tyveri af kundeoplysninger
 
+**CIA**
+
+Fortroligheden (C) brydes, når oplysninger om en ordre bliver vist til en uvedkommende. Det kan afsløre kundens navn og leveringsadresse.
+
 |                |     |     | **Sandsynlighed** |     |     |     |
 | :------------: | :-: | :-: | :---------------: | :-: | :-: | --- |
 |                |     |  1  |         2         |  3  |  4  |  5  |
@@ -89,6 +97,10 @@ Kontrollér ordreejerskab på serveren, og begræns de oplysninger, der vises.
 
 ## Misbrugstilfælde 3: Manipulering af priser
 
+**CIA**
+
+Integriteten (I) brydes, hvis en vare afregnes til en anden stykpris end den, webshoppen har fastsat. En lavere stykpris giver et for lavt ordrebeløb.
+
 |                |     |     | **Sandsynlighed** |     |     |     |
 | :------------: | :-: | :-: | :---------------: | :-: | :-: | --- |
 |                |     |  1  |         2         |  3  |  4  |  5  |
@@ -115,6 +127,10 @@ kan risikoen minimeres?
 Nej 
 
 ## misbrugstilfælde 4: Misbrug af adgang til anden kundes konto
+
+**CIA**
+
+Fortroligheden (C) brydes, hvis en uvedkommende kan se personlige oplysninger på kundens konto. Integriteten (I) brydes også, hvis vedkommende ændrer kontooplysningerne.
 
 
 |            |     |     | **Sandsynlighed** |     |     |     |
@@ -145,6 +161,10 @@ der er tekniske foranstaltninger der kan tages i brug som vil mindske risikoen n
 
 
 ## Misbrugstilfælde 5: Svar på blogindlæg med skadeligt indhold
+
+**CIA**
+
+Bloggens integritet (I) brydes, hvis en skadelig kommentar ændrer det indhold, andre besøgende får vist. Fortroligheden (C) brydes også, hvis beskyttede brugeroplysninger afsløres.
 
 
 |                |     |     | **Sandsynlighed** |     |     |     |
