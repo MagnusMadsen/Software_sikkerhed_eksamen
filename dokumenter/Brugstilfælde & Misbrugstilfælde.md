@@ -22,7 +22,7 @@ CIA: I indkøbskurven brydes integriteten (I), når et negativt vareantal giver 
 | --- | --- |
 | **Misbrugstilfælde** | Tyveri af kundeoplysninger |
 | **Forudsætning** | Webshoppen behandler kundeoplysninger i forbindelse med bestilling. |
-| **Eksempel** | En uvedkommende får vist en anden kundes navn og leveringsadresse i forbindelse med en ordre. |
+| **Eksempel** | En uvedkommende får vist en anden kundes navn i forbindelse med en ordre. |
 
 CIA: Fortroligheden (C) brydes, når en uvedkommende får adgang til oplysninger om en anden kunde.
 
